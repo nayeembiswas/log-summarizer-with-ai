@@ -1,0 +1,24 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: log-summarizer
+  jackson:
+    default-property-inclusion: non_null
+  config:
+    import: optional:file:.env[.properties]
+
+gemini:
+  api-key: ${GEMINI_API_KEY}
+  api-url: https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent
+  timeout-seconds: 180
+  temperature: 0.2
+  max-output-tokens: 4096
+
+logging:
+  level:
+    com.inovace.logsummarizer: INFO
+    org.springframework.web: WARN
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
